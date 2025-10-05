@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel FAQ</title>
+  <style>
+    body {
+      background-color: #111;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00bcd4;
+      margin-bottom: 30px;
+    }
+
+    .faq-section {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .faq {
+      border-bottom: 1px solid #333;
+      margin-bottom: 10px;
+    }
+
+    .faq-question {
+      cursor: pointer;
+      padding: 18px 16px;
+      font-size: 1.1rem;
+      background-color: #1c1c1c;
+      transition: background-color 0.3s ease;
+      position: relative;
+    }
+
+    .faq-question:hover {
+      background-color: #2a2a2a;
+    }
+
+    .faq-question::after {
+      content: '\25BC';
+      position: absolute;
+      right: 20px;
+      transition: transform 0.3s;
+    }
+
+    .faq-question.active::after {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      background-color: #222;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 16px;
+    }
+
+    .faq-answer.open {
+      max-height: 200px;
+      padding: 12px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="faq-section">
+    <h1>Travel FAQ</h1>
+
+    <div class="faq">
+      <div class="faq-question">🛂 What documents do I need to travel abroad?</div>
+      <div class="faq-answer">
+        A passport, visa (if required), travel insurance, and sometimes vaccination proof.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">🌍 What are the safest countries for solo travelers?</div>
+      <div class="faq-answer">
+        Countries like Japan, New Zealand, Switzerland, and Portugal are highly rated for solo travel safety.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">✈️ How early should I book international flights?</div>
+      <div class="faq-answer">
+        Ideally, book 2–6 months in advance for the best prices and options.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">🏨 Should I book hotels in advance or on arrival?</div>
+      <div class="faq-answer">
+        Book in advance during peak seasons. Otherwise, you may get deals on arrival but availability isn't guaranteed.
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" style="margin-top:30px;">
+    <h1 style="margin-bottom:12px;">Quick Feedback</h1>
+    <form action="submit.php" method="POST" style="background:#1c1c1c; padding:16px; border-radius:12px;">
+      <label>Name</label>
+      <input type="text" name="name" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; margin:6px 0 12px 0; background:#222; color:#fff;"/>
+      <label>Email</label>
+      <input type="email" name="email" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; margin:6px 0 12px 0; background:#222; color:#fff;"/>
+      <label>Message</label>
+      <textarea name="message" rows="4" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; margin:6px 0 12px 0; background:#222; color:#fff;"></textarea>
+      <button type="submit" style="padding:10px 16px; background:#00bcd4; color:#111; border:none; border-radius:999px; cursor:pointer;">Submit</button>
+      <span id="submittedMsg" style="margin-left:10px; color:#8bc34a; display:none;">Thanks! Saved.</span>
+    </form>
+  </section>
+
+  <script>
+    const questions = document.querySelectorAll('.faq-question');
+
+    questions.forEach((question) => {
+      question.addEventListener('click', () => {
+        question.classList.toggle('active');
+        const answer = question.nextElementSibling;
+        answer.classList.toggle('open');
+      });
+    });
+
+    // Show submitted message if redirected with ?submitted=1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('submitted') === '1') {
+      const el = document.getElementById('submittedMsg');
+      if (el) el.style.display = 'inline';
+    }
+  </script>
+
+</body>
+</html>

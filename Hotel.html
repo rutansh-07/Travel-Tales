@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel</title>
+    <link rel="stylesheet" href="Hotel.css">
+    <link rel="stylesheet" href="nav.css">
+</head>
+
+<body>
+
+    <script src="nav.js"></script>
+
+    <div class="section" style="max-width: 900px; margin: 30px auto;">
+        <p>Find Your Stay</p>
+        <div class="hotel-search-bar">
+            <input type="text" id="dest" placeholder="Destination (e.g., Goa)" />
+            <input type="date" id="checkin" />
+            <input type="date" id="checkout" />
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="hotelResults"></div>
+    </div>
+
+    <script>
+    (function(){
+        var hotels = [
+            { name: 'Seaside Resort', city: 'Goa', price: 3200, rating: 4.4 },
+            { name: 'Hillview Inn', city: 'Manali', price: 2800, rating: 4.2 },
+            { name: 'City Center Hotel', city: 'Mumbai', price: 4500, rating: 4.0 },
+            { name: 'Beach Breeze', city: 'Goa', price: 3700, rating: 4.6 }
+        ];
+
+        var resultsEl = document.getElementById('hotelResults');
+        function render(list){
+            if (!list.length) { resultsEl.innerHTML = '<p>No hotels found. Try another destination.</p>'; return; }
+            resultsEl.innerHTML = list.map(function(h){
+                return '<div style="background:#fff; padding:14px; margin:10px 0; border-radius:10px; box-shadow:0 8px 16px rgba(0,0,0,0.1);">'
+                    + '<strong>' + h.name + '</strong> — ' + h.city
+                    + ' • ₹' + h.price + ' / night • ⭐ ' + h.rating
+                    + '</div>';
+            }).join('');
+        }
+
+        function search(){
+            var q = (document.getElementById('dest').value || '').toLowerCase().trim();
+            var filtered = hotels.filter(function(h){
+                return q === '' || h.city.toLowerCase().indexOf(q) !== -1 || h.name.toLowerCase().indexOf(q) !== -1;
+            });
+            render(filtered);
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', function(e){ e.preventDefault(); search(); });
+        render(hotels);
+    })();
+    </script>
+</body>
+
+</html>

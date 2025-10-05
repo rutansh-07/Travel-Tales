@@ -1,0 +1,12 @@
+{
+  "students": [
+    { "id": 1, "name": "Rahul Roy", "branch": "Computer Science" },
+    { "id": 2, "name": "Priya Sharma", "branch": "Information Technology" },
+    { "id": 3, "name": "Amit Kumar", "branch": "Electronics" }
+  ],
+  "events": [
+    { "title": "Beach Festival", "date": "2025-08-15" },
+    { "title": "Mountain Trek", "date": "2025-09-10" },
+    { "title": "City Heritage Tour", "date": "2025-10-05" }
+  ]
+}

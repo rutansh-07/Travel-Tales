@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "title": "Beach Paradise Tour",
+      "date": "2025-09-15",
+      "location": "Maldives",
+      "description": "Enjoy a 5-day luxury beach stay with snorkeling and sunbathing."
+    },
+    {
+      "title": "Mountain Hiking Adventure",
+      "date": "2025-10-20",
+      "location": "Swiss Alps",
+      "description": "Explore scenic trails with expert guides."
+    }
+  ],
+  "travelers": [
+    {
+      "name": "Emma Watson",
+      "age": 29,
+      "homeCountry": "UK",
+      "email": "emma@example.com",
+      "favoriteDestination": "Maldives"
+    },
+    {
+      "name": "Liam Smith",
+      "age": 34,
+      "homeCountry": "USA",
+      "email": "liam@example.com",
+      "favoriteDestination": "Swiss Alps"
+    }
+  ]
+}
